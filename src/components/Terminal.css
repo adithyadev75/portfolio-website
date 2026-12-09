@@ -60,3 +60,43 @@
   letter-spacing: inherit;
   text-wrap: wrap;
 }
+
+.terminal__accessible-text {
+  position: absolute;
+  inline-size: 1px;
+  block-size: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  user-select: none;
+}
+
+.terminal__untyped {
+  visibility: hidden;
+}
+
+.terminal__cursor {
+  position: relative;
+  user-select: none;
+}
+
+.terminal__cursor::after {
+  position: absolute;
+  inset-block-start: 0.15em;
+  inset-inline-start: 0.12em;
+  inline-size: 2px;
+  block-size: 1em;
+  background-color: var(--color-accent-gold);
+  content: '';
+  pointer-events: none;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .terminal__cursor[data-blinking='true']::after {
+    animation: terminal-cursor-blink var(--terminal-cursor-blink-duration) ease-in-out 3;
+  }
+}
+
+@keyframes terminal-cursor-blink {
+  50% { opacity: 0.25; }
+}
