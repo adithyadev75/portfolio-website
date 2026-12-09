@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { preventMissingFragment } from '../utils/preventMissingFragment.js'
 import './Navbar.css'
 
 const desktopMedia = '(min-width: 48rem)'
@@ -25,12 +26,7 @@ export default function Navbar() {
   }, [])
 
   function handleNavigation(event) {
-    const targetId = event.currentTarget.hash.slice(1)
-
-    if (!document.getElementById(targetId)) {
-      event.preventDefault()
-      if (isMenuOpen) menuButton.current?.focus()
-    }
+    if (preventMissingFragment(event) && isMenuOpen) menuButton.current?.focus()
 
     setIsMenuOpen(false)
   }

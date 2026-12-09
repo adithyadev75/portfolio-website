@@ -1,0 +1,11 @@
+.portfolio-shell {
+  display: flex;
+  flex-direction: column;
+  min-block-size: inherit;
+}
+
+.portfolio-main {
+  flex: 1;
+  display: grid;
+  align-items: center;
+}

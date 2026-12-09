@@ -1,13 +1,13 @@
 import Navbar from './components/Navbar.jsx'
-import './styles/placeholder.css'
+import Hero from './sections/Hero.jsx'
+import './App.css'
 
 export default function App() {
   return (
     <div className="portfolio-shell" id="top">
       <Navbar />
-      <main className="section-container placeholder">
-        <h1>Adithya Dev</h1>
-        <p className="text-muted">Portfolio under development</p>
+      <main className="portfolio-main">
+        <Hero />
       </main>
     </div>
   )

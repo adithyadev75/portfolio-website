@@ -1,0 +1,34 @@
+.hero {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: center;
+  gap: clamp(var(--space-5), 4vw, var(--space-8));
+  padding-block: clamp(var(--space-5), 5vw, var(--space-8));
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3);
+  margin-block-start: var(--space-5);
+}
+
+.hero__artwork-placeholder {
+  display: none;
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  }
+
+  .hero__artwork-placeholder {
+    display: block;
+    justify-self: center;
+    inline-size: min(100%, 22rem);
+    aspect-ratio: 1;
+    border: 1px dashed var(--color-border);
+    border-radius: var(--radius-lg);
+    opacity: 0.55;
+  }
+}
