@@ -1,3 +1,6 @@
+import portrait from '../assets/images/portrait-particles.webp'
+import portraitFallback from '../assets/images/portrait-fallback.png'
+import ParticlePortrait from '../components/ParticlePortrait.jsx'
 import Terminal from '../components/Terminal.jsx'
 import { terminalIntro } from '../data/terminalIntro.js'
 import { preventMissingFragment } from '../utils/preventMissingFragment.js'
@@ -20,7 +23,14 @@ export default function Hero() {
         </div>
       </div>
 
-      <div className="hero__artwork-placeholder" aria-hidden="true" />
+      <ParticlePortrait
+        className="hero__portrait"
+        src={portrait}
+        fallbackSrc={portraitFallback}
+        description="Dotted portrait of Adithya Dev smiling, with silver, royal blue, and gold highlights"
+        width={800}
+        height={1000}
+      />
     </section>
   )
 }

@@ -1,0 +1,30 @@
+.particle-portrait {
+  position: relative;
+  inline-size: min(100%, var(--portrait-size, 25rem));
+  filter: var(--portrait-filter, none);
+  mask-image: linear-gradient(to bottom, #000 79%, transparent 99%);
+}
+
+.particle-portrait__image,
+.particle-portrait__canvas {
+  position: absolute;
+  inset: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: 100%;
+  pointer-events: none;
+}
+
+.particle-portrait__canvas,
+.particle-portrait[data-rendering='true'] .particle-portrait__image {
+  opacity: 0;
+}
+
+.particle-portrait[data-rendering='true'] .particle-portrait__canvas {
+  opacity: 1;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .particle-portrait[data-rendering='true'] .particle-portrait__image { opacity: 1; }
+  .particle-portrait[data-rendering='true'] .particle-portrait__canvas { opacity: 0; }
+}
