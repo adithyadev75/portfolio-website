@@ -26,3 +26,7 @@ dist-ssr
 *.njsproj
 *.sln
 *.sw?
+
+# Private local portrait source assets
+/src/assets/images/portrait-original.jpg
+/src/assets/images/portrait-dotted.png
