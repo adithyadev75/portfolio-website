@@ -1,0 +1,12 @@
+.placeholder {
+  display: grid;
+  align-content: center;
+  gap: var(--space-3);
+  min-block-size: inherit;
+  padding-block: var(--space-7);
+  text-align: center;
+}
+
+.placeholder p {
+  font-size: var(--text-lg);
+}
