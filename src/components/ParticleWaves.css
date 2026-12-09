@@ -1,0 +1,26 @@
+.particle-waves {
+  --waves-profile: mobile;
+  position: absolute;
+  z-index: -1;
+  inset-inline: 0;
+  inset-block-end: 0;
+  display: block;
+  inline-size: 100%;
+  block-size: var(--waves-mobile-height);
+  color: color-mix(in srgb, var(--color-accent-blue) 63%, var(--color-text) 37%);
+  pointer-events: none;
+}
+
+@media (min-width: 48rem) {
+  .particle-waves {
+    --waves-profile: tablet;
+    block-size: var(--waves-tablet-height);
+  }
+}
+
+@media (min-width: 64rem) {
+  .particle-waves {
+    --waves-profile: desktop;
+    block-size: var(--waves-desktop-height);
+  }
+}

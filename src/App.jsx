@@ -1,4 +1,5 @@
 import Navbar from './components/Navbar.jsx'
+import ParticleWaves from './components/ParticleWaves.jsx'
 import Hero from './sections/Hero.jsx'
 import './App.css'
 
@@ -7,7 +8,10 @@ export default function App() {
     <div className="portfolio-shell" id="top">
       <Navbar />
       <main className="portfolio-main">
-        <Hero />
+        <div className="portfolio-landing">
+          <Hero />
+          <ParticleWaves />
+        </div>
       </main>
     </div>
   )
