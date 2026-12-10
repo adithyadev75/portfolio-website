@@ -4,8 +4,10 @@ import App from './App.jsx'
 import './styles/global.css'
 import './styles/primitives.css'
 
-createRoot(document.getElementById('root')).render(
+const root = document.getElementById('root')
+
+createRoot(root).render(
   <StrictMode>
-    <App />
+    <App isContact={root.dataset.page === 'contact'} />
   </StrictMode>,
 )

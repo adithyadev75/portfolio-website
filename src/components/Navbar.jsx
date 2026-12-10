@@ -7,10 +7,9 @@ const desktopMedia = '(min-width: 48rem)'
 const navigation = [
   { label: 'Work', href: '#projects' },
   { label: 'About', href: '#about' },
-  { label: 'Contact', href: '#contact' },
 ]
 
-export default function Navbar() {
+export default function Navbar({ isContact }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButton = useRef(null)
 
@@ -26,7 +25,8 @@ export default function Navbar() {
   }, [])
 
   function handleNavigation(event) {
-    if (preventMissingFragment(event) && isMenuOpen) menuButton.current?.focus()
+    const href = event.currentTarget.getAttribute('href')
+    if (href.startsWith('#') && preventMissingFragment(event) && isMenuOpen) menuButton.current?.focus()
 
     setIsMenuOpen(false)
   }
@@ -42,7 +42,7 @@ export default function Navbar() {
   return (
     <header>
       <nav className="navbar section-container" aria-label="Primary" onKeyDown={handleMenuKeyDown}>
-        <a className="navbar__logo" href="#top" aria-label="AD. — Adithya Dev home" onClick={handleNavigation}>
+        <a className="navbar__logo" href={isContact ? '/' : '#top'} aria-label="AD. — Adithya Dev home" onClick={handleNavigation}>
           AD<span>.</span>
         </a>
 
@@ -67,7 +67,12 @@ export default function Navbar() {
             </li>
           ))}
           <li className="navbar__action">
-            <a className="nav-button navbar__contact" href="#contact" onClick={handleNavigation}>
+            <a
+              className="nav-button navbar__contact"
+              href="/contact/"
+              aria-current={isContact ? 'page' : undefined}
+              onClick={handleNavigation}
+            >
               Say Hi
               <svg className="navbar__arrow" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
                 <path d="M4 12 12 4M5 4h7v7" />

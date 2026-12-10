@@ -1,0 +1,67 @@
+.contact-dot-wave {
+  position: absolute;
+  inset: var(--space-2);
+  z-index: -2;
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  overflow: clip;
+  pointer-events: none;
+  mask-image:
+    radial-gradient(ellipse 30% 29% at 8% 9%, #000, transparent),
+    radial-gradient(ellipse 22% 42% at 2% 56%, rgb(0 0 0 / 90%), transparent),
+    radial-gradient(ellipse 26% 34% at 92% 18%, #000, transparent),
+    radial-gradient(ellipse 23% 27% at 100% 63%, #000, transparent);
+}
+
+.contact-dot-wave__column {
+  --contact-dot-offset: 0px;
+  --contact-dot-color: color-mix(in srgb, var(--color-text-muted) 68%, transparent);
+  background:
+    radial-gradient(circle, var(--contact-dot-color) 0.8px, transparent 1.5px)
+    center var(--contact-dot-offset) / 100% 26px repeat-y;
+  opacity: 0.72;
+}
+
+.contact-dot-wave__column:nth-child(4n + 3) {
+  --contact-dot-offset: 5px;
+}
+
+.contact-dot-wave__column:nth-child(5n + 1) {
+  background-image:
+    radial-gradient(circle, color-mix(in srgb, var(--color-accent-gold) 66%, transparent) 1px, transparent 1.7px),
+    radial-gradient(circle, var(--contact-dot-color) 0.8px, transparent 1.5px);
+  background-position: center 17px, center var(--contact-dot-offset);
+  background-size: 100% 78px, 100% 26px;
+}
+
+@media (max-width: 47.999rem) {
+  .contact-dot-wave {
+    mask-image:
+      radial-gradient(ellipse 62% 20% at 84% 5%, #000, transparent),
+      radial-gradient(ellipse 47% 30% at 0% 68%, rgb(0 0 0 / 78%), transparent),
+      radial-gradient(ellipse 51% 20% at 98% 79%, #000, transparent);
+  }
+
+  .contact-dot-wave__column:nth-child(even) {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact-dot-wave__column {
+    animation: contact-dot-rise 7s ease-in-out var(--contact-dot-delay) infinite alternate;
+  }
+}
+
+@keyframes contact-dot-rise {
+  from {
+    opacity: 0.56;
+    transform: translateY(-10px);
+  }
+
+  to {
+    opacity: 0.92;
+    transform: translateY(10px);
+  }
+}
