@@ -1,0 +1,107 @@
+.contact {
+  align-self: safe center;
+  max-inline-size: 58rem;
+  padding-block: clamp(var(--space-5), 6svh, var(--space-8)) clamp(var(--space-7), 18svh, 10rem);
+}
+
+.contact__label {
+  font-size: var(--text-sm);
+  letter-spacing: var(--tracking-label);
+}
+
+.contact__heading {
+  margin-block-start: var(--space-3);
+}
+
+.contact__description {
+  max-inline-size: 51ch;
+  margin-block-start: var(--space-4);
+  font-size: var(--text-lg);
+}
+
+.contact__email {
+  display: grid;
+  justify-items: start;
+  gap: var(--space-1);
+  margin-block-start: clamp(var(--space-5), 5svh, var(--space-7));
+  font-size: var(--text-2xl);
+  font-weight: var(--weight-semibold);
+  line-height: var(--leading-control);
+  overflow-wrap: anywhere;
+}
+
+.contact__link {
+  text-decoration-color: var(--color-text-muted);
+  transition:
+    color var(--duration-fast) var(--ease-out),
+    text-decoration-color var(--duration-fast) var(--ease-out);
+}
+
+.contact__email .contact__link {
+  text-decoration-thickness: 1px;
+}
+
+.contact__link:is(:hover, :focus-visible) {
+  color: var(--color-accent-gold);
+  text-decoration-color: currentColor;
+}
+
+.contact__arrow {
+  display: inline-block;
+  color: var(--color-accent-gold);
+  font-size: 0.7em;
+}
+
+.contact__placeholder {
+  font-size: var(--text-sm);
+  font-weight: var(--weight-regular);
+}
+
+.contact__details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-3) var(--space-6);
+  align-items: baseline;
+  margin-block-start: var(--space-6);
+}
+
+.contact__socials {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2) var(--space-4);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@media (max-height: 36rem) {
+  .contact {
+    padding-block: var(--space-5) clamp(var(--space-6), 11svh, var(--space-8));
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .contact > * {
+    animation: contact-enter 420ms var(--ease-out) both;
+  }
+
+  .contact__heading { animation-delay: 45ms; }
+  .contact__description { animation-delay: 90ms; }
+  .contact__email { animation-delay: 135ms; }
+  .contact__details { animation-delay: 180ms; }
+
+  .contact__arrow {
+    transition: transform var(--duration-fast) var(--ease-out);
+  }
+
+  .contact__link:is(:hover, :focus-visible) .contact__arrow {
+    transform: translate(0.12em, -0.12em);
+  }
+}
+
+@keyframes contact-enter {
+  from {
+    opacity: 0;
+    transform: translateY(0.55rem);
+  }
+}

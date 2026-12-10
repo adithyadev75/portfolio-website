@@ -13,11 +13,28 @@
   overflow: auto;
 }
 
-.portfolio-landing {
+.portfolio-landing,
+.portfolio-page {
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
+}
+
+.portfolio-page {
+  min-block-size: min-content;
+  grid-template-rows: minmax(min-content, 1fr);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root) {
+    animation-duration: var(--duration-normal);
+    animation-timing-function: var(--ease-out);
+  }
 }
 
 .portfolio-landing::before {

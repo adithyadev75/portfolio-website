@@ -1,19 +1,28 @@
 import CustomCursor from './components/CustomCursor.jsx'
+import DotWave from './components/DotWave.jsx'
 import LandingDotWave from './components/LandingDotWave.jsx'
 import Navbar from './components/Navbar.jsx'
 import ParticleWaves from './components/ParticleWaves.jsx'
+import About from './sections/About.jsx'
+import Contact from './sections/Contact.jsx'
 import Hero from './sections/Hero.jsx'
 import './App.css'
 
-export default function App() {
+const pages = { about: About, contact: Contact }
+
+export default function App({ page = 'home' }) {
+  const Page = pages[page] ?? Hero
+  const isLanding = Page === Hero
+  const PageDotWave = isLanding ? LandingDotWave : DotWave
+
   return (
     <div className="portfolio-shell" id="top">
       <CustomCursor />
-      <Navbar />
+      <Navbar page={page} />
       <main className="portfolio-main">
-        <div className="portfolio-landing">
-          <Hero />
-          <LandingDotWave />
+        <div className={isLanding ? 'portfolio-landing' : 'portfolio-page'}>
+          <Page />
+          <PageDotWave />
           <ParticleWaves />
         </div>
       </main>
