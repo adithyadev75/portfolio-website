@@ -6,7 +6,7 @@ const desktopMedia = '(min-width: 48rem)'
 
 const navigation = [
   { label: 'About', href: '/about/', route: 'about' },
-  { label: 'Work', href: '#projects' },
+  { label: 'Work', href: '/work/', route: 'work' },
 ]
 
 export default function Navbar({ page }) {

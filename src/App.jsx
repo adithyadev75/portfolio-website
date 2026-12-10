@@ -6,9 +6,10 @@ import ParticleWaves from './components/ParticleWaves.jsx'
 import About from './sections/About.jsx'
 import Contact from './sections/Contact.jsx'
 import Hero from './sections/Hero.jsx'
+import Work from './sections/Work.jsx'
 import './App.css'
 
-const pages = { about: About, contact: Contact }
+const pages = { about: About, work: Work, contact: Contact }
 
 export default function App({ page = 'home' }) {
   const Page = pages[page] ?? Hero

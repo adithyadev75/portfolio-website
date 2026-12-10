@@ -25,7 +25,8 @@
 }
 
 .navbar__logo:is(:hover, :focus-visible) span,
-.navbar__link:is(:hover, :focus-visible) {
+.navbar__link:is(:hover, :focus-visible),
+.navbar__link[href='/work/'][aria-current='page'] {
   color: var(--color-accent-gold);
 }
 
@@ -82,7 +83,8 @@
   transition: transform var(--duration-normal) var(--ease-out);
 }
 
-.navbar__link:is(:hover, :focus-visible)::after {
+.navbar__link:is(:hover, :focus-visible)::after,
+.navbar__link[href='/work/'][aria-current='page']::after {
   transform: scaleX(1);
 }
 
