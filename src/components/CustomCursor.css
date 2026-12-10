@@ -1,0 +1,23 @@
+.custom-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 10;
+  width: 9px;
+  height: 9px;
+  border-top: 3px solid var(--color-accent-gold);
+  border-left: 3px solid var(--color-accent-gold);
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.custom-cursor-active,
+.custom-cursor-active *,
+.custom-cursor-active *::before,
+.custom-cursor-active *::after {
+  cursor: none;
+}
+
+.custom-cursor-active .custom-cursor {
+  visibility: visible;
+}

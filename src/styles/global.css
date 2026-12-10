@@ -8,7 +8,7 @@
   --color-terminal: #1a2a43;
   --color-accent-blue: #00529f;
   --color-accent-gold: #febe10;
-  --color-text: #ffffff;
+  --color-text: #ffffff;x
   --color-text-muted: #94a3b8;
   --color-border: #334155;
   --color-control-border: color-mix(in srgb, var(--color-border), var(--color-text-muted) 55%);
