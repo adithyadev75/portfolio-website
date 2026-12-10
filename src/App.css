@@ -14,14 +14,15 @@
 }
 
 .portfolio-landing,
-.portfolio-contact {
+.portfolio-page {
   position: relative;
   isolation: isolate;
   display: grid;
   grid-template-rows: minmax(0, 1fr);
 }
 
-.portfolio-contact {
+.portfolio-page {
+  min-block-size: min-content;
   grid-template-rows: minmax(min-content, 1fr);
 }
 

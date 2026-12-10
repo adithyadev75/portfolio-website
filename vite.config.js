@@ -6,7 +6,7 @@ export default defineConfig({
   plugins: [react()],
   build: {
     rolldownOptions: {
-      input: ['index.html', 'contact/index.html'],
+      input: ['index.html', 'about/index.html', 'work/index.html', 'contact/index.html'],
     },
   },
 })

@@ -8,6 +8,6 @@ const root = document.getElementById('root')
 
 createRoot(root).render(
   <StrictMode>
-    <App isContact={root.dataset.page === 'contact'} />
+    <App page={root.dataset.page} />
   </StrictMode>,
 )

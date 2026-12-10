@@ -5,11 +5,11 @@ import './Navbar.css'
 const desktopMedia = '(min-width: 48rem)'
 
 const navigation = [
-  { label: 'Work', href: '#projects' },
-  { label: 'About', href: '#about' },
+  { label: 'About', href: '/about/', route: 'about' },
+  { label: 'Work', href: '/work/', route: 'work' },
 ]
 
-export default function Navbar({ isContact }) {
+export default function Navbar({ page }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButton = useRef(null)
 
@@ -42,7 +42,7 @@ export default function Navbar({ isContact }) {
   return (
     <header>
       <nav className="navbar section-container" aria-label="Primary" onKeyDown={handleMenuKeyDown}>
-        <a className="navbar__logo" href={isContact ? '/' : '#top'} aria-label="AD. — Adithya Dev home" onClick={handleNavigation}>
+        <a className="navbar__logo" href={page === 'home' ? '#top' : '/'} aria-label="AD. — Adithya Dev home" onClick={handleNavigation}>
           AD<span>.</span>
         </a>
 
@@ -61,16 +61,23 @@ export default function Navbar({ isContact }) {
         </button>
 
         <ul id="primary-navigation" className="navbar__links" data-open={isMenuOpen}>
-          {navigation.map(({ label, href }) => (
+          {navigation.map(({ label, href, route }) => (
             <li key={href}>
-              <a className="navbar__link" href={href} onClick={handleNavigation}>{label}</a>
+              <a
+                className="navbar__link"
+                href={href}
+                aria-current={route === page ? 'page' : undefined}
+                onClick={handleNavigation}
+              >
+                {label}
+              </a>
             </li>
           ))}
           <li className="navbar__action">
             <a
               className="nav-button navbar__contact"
               href="/contact/"
-              aria-current={isContact ? 'page' : undefined}
+              aria-current={page === 'contact' ? 'page' : undefined}
               onClick={handleNavigation}
             >
               Say Hi
