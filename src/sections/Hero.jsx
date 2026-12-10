@@ -12,14 +12,15 @@ export default function Hero() {
         <Terminal title={terminalIntro.title} lines={terminalIntro.lines} headingId="hero-heading" />
       </div>
 
-      <ParticlePortrait
-        className="hero__portrait"
-        src={portrait}
-        fallbackSrc={portraitFallback}
-        description="Dotted portrait of Adithya Dev smiling, with silver, royal blue, and gold highlights"
-        width={800}
-        height={1000}
-      />
+      <div className="hero__portrait">
+        <ParticlePortrait
+          src={portrait}
+          fallbackSrc={portraitFallback}
+          description="Dotted portrait of Adithya Dev smiling, with silver, royal blue, and gold highlights"
+          width={800}
+          height={1000}
+        />
+      </div>
     </section>
   )
 }

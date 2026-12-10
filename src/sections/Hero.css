@@ -1,33 +1,73 @@
 .hero {
   display: grid;
   grid-template-columns: minmax(0, 1fr);
-  align-items: center;
-  gap: clamp(var(--space-5), 4vw, var(--space-8));
-  padding-block: clamp(var(--space-5), 5vw, var(--space-8));
+  grid-template-rows: minmax(min-content, 1fr) minmax(0, 1fr);
+  gap: clamp(var(--space-3), 3svh, var(--space-5));
+  padding-block: clamp(var(--space-3), 4svh, var(--space-8));
 }
 
 .hero__intro {
-  /* Preserve the terminal's position in the centered hero grid. */
-  padding-block-end: calc(var(--space-5) + 2.75rem);
+  align-self: end;
 }
 
 .hero__portrait {
-  --portrait-size: 15rem;
-  justify-self: center;
+  container-type: size;
+  display: grid;
+  place-items: start center;
+  --portrait-max-size: 15rem;
+}
+
+.hero__portrait > .particle-portrait {
+  /* The 4:5 portrait fits the available height at 80% of the row size. */
+  --portrait-size: min(var(--portrait-max-size), 80cqb);
 }
 
 @media (min-width: 48rem) {
   .hero__portrait {
-    --portrait-size: 18rem;
+    --portrait-max-size: 18rem;
   }
 }
 
-@media (min-width: 64rem) {
+@media (min-width: 64rem), (min-width: 35rem) and (max-height: 32rem) {
   .hero {
     grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+    grid-template-rows: minmax(min-content, 1fr);
+    gap: clamp(var(--space-5), 4vw, var(--space-8));
+  }
+
+  .hero__intro {
+    align-self: center;
+    padding-block-end: clamp(0rem, (100svh - 36rem) / 2, calc(var(--space-5) + 2.75rem));
   }
 
   .hero__portrait {
-    --portrait-size: 25rem;
+    --portrait-max-size: 25rem;
+    place-items: center;
+  }
+}
+
+@media (max-height: 32rem) {
+  .hero__intro .terminal__body {
+    gap: var(--space-2);
+    padding: var(--space-3);
+  }
+}
+
+@media (min-width: 35rem) and (max-width: 47.999rem) and (max-height: 32rem) {
+  .hero {
+    grid-template-columns: minmax(0, 7fr) minmax(0, 3fr);
+  }
+
+  .hero__intro .terminal {
+    font-size: 0.8125rem;
+    line-height: 1.4;
+  }
+
+  .hero__intro .terminal__bar {
+    min-block-size: 2.5rem;
+  }
+
+  .hero__intro .terminal__body {
+    gap: var(--space-1);
   }
 }
