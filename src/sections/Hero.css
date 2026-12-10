@@ -6,11 +6,9 @@
   padding-block: clamp(var(--space-5), 5vw, var(--space-8));
 }
 
-.hero__actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-3);
-  margin-block-start: var(--space-5);
+.hero__intro {
+  /* Preserve the terminal's position in the centered hero grid. */
+  padding-block-end: calc(var(--space-5) + 2.75rem);
 }
 
 .hero__portrait {
