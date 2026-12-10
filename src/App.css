@@ -20,16 +20,12 @@
   grid-template-rows: minmax(0, 1fr);
 }
 
-.portfolio-landing::before,
-.portfolio-landing::after {
+.portfolio-landing::before {
   content: '';
   position: absolute;
+  inset: 0;
   z-index: -2;
   pointer-events: none;
-}
-
-.portfolio-landing::before {
-  inset: 0;
   background-image:
     radial-gradient(circle, color-mix(in srgb, var(--color-accent-gold) 42%, transparent) 0.7px, transparent 1.2px),
     radial-gradient(circle, color-mix(in srgb, var(--color-text-muted) 46%, transparent) 0.65px, transparent 1.15px);
@@ -38,41 +34,4 @@
   mask-image:
     radial-gradient(ellipse clamp(7rem, 22vw, 22rem) clamp(6rem, 35svh, 18rem) at 1% 28%, #000, transparent),
     radial-gradient(ellipse clamp(7rem, 20vw, 20rem) clamp(6rem, 28svh, 15rem) at 98% 12%, #000, transparent);
-}
-
-.portfolio-landing::after {
-  inset: 12px;
-  opacity: 0.68;
-  background-image:
-    radial-gradient(circle, color-mix(in srgb, var(--color-accent-gold) 64%, transparent) 0.9px, transparent 1.6px),
-    radial-gradient(circle, color-mix(in srgb, var(--color-text-muted) 78%, transparent) 0.8px, transparent 1.5px);
-  background-position: 8px 21px, 15px 2px;
-  background-size: 83px 67px, 43px 39px;
-  mask-image:
-    radial-gradient(ellipse clamp(7rem, 21vw, 20rem) clamp(5rem, 24svh, 12rem) at 14% 16%, #000, transparent),
-    radial-gradient(ellipse clamp(8rem, 23vw, 22rem) clamp(6rem, 32svh, 16rem) at 93% 30%, #000, transparent),
-    radial-gradient(ellipse clamp(6rem, 17vw, 16rem) clamp(4rem, 20svh, 10rem) at 18% 81%, #000, transparent);
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .portfolio-landing::after {
-    animation: landing-dot-drift 22s ease-in-out -5s infinite;
-  }
-}
-
-@keyframes landing-dot-drift {
-  0%, 100% {
-    opacity: 0.68;
-    transform: translate(0, 0);
-  }
-
-  35% {
-    opacity: 0.98;
-    transform: translate(7px, -9px);
-  }
-
-  70% {
-    opacity: 0.56;
-    transform: translate(-6px, -4px);
-  }
 }

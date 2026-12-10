@@ -1,4 +1,5 @@
 import CustomCursor from './components/CustomCursor.jsx'
+import LandingDotWave from './components/LandingDotWave.jsx'
 import Navbar from './components/Navbar.jsx'
 import ParticleWaves from './components/ParticleWaves.jsx'
 import Hero from './sections/Hero.jsx'
@@ -12,6 +13,7 @@ export default function App() {
       <main className="portfolio-main">
         <div className="portfolio-landing">
           <Hero />
+          <LandingDotWave />
           <ParticleWaves />
         </div>
       </main>
