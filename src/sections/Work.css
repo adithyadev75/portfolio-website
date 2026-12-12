@@ -1,177 +1,350 @@
 .work {
-  max-inline-size: 68rem;
-  padding-block: clamp(var(--space-6), 8svh, 5rem) clamp(var(--space-8), 19svh, 10rem);
+  max-inline-size: 62rem;
+  padding-block: clamp(var(--space-5), 5svh, var(--space-8)) var(--space-8);
 }
 
-.work__header {
-  display: grid;
-  gap: var(--space-4);
-  align-items: end;
-  margin-block-end: clamp(var(--space-6), 7svh, 4.5rem);
+.work__heading {
+  margin-block-end: clamp(var(--space-5), 4svh, var(--space-6));
+  font-size: clamp(2.25rem, 5.5vw, 3.75rem);
+  text-wrap: wrap;
 }
 
-.work__label,
-.work-project__category {
-  margin-block-end: var(--space-2);
-  font-size: var(--text-sm);
+.work__section + .work__section {
+  margin-block-start: clamp(var(--space-6), 6svh, var(--space-8));
 }
 
-.work__intro {
-  max-inline-size: 36ch;
+.work__section-heading {
+  margin-block-end: var(--space-4);
+  padding-block-end: var(--space-2);
+  border-block-end: var(--border-subtle);
   font-size: var(--text-lg);
 }
 
 .work__projects {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 18rem), 1fr));
+  gap: clamp(var(--space-5), 3vw, var(--space-6));
   margin: 0;
   padding: 0;
   list-style: none;
 }
 
 .work-project {
-  display: grid;
-  align-items: center;
-  gap: clamp(var(--space-5), 5vw, 4.5rem);
-  padding-block: clamp(var(--space-6), 7svh, 4.75rem);
-  border-block-start: var(--border-subtle);
-}
-
-.work-project__copy {
+  --folder-color: #efd08b;
+  --folder-ink: #172132;
+  --folder-back: color-mix(in srgb, var(--folder-color) 78%, var(--folder-ink));
+  --folder-radius: 0.875rem;
   min-inline-size: 0;
 }
 
-.work-project__copy h2 {
-  transition: color var(--duration-fast) var(--ease-out);
+.work-project[data-project='health-risk-assessment'] {
+  --folder-color: #adcaf4;
 }
 
-.work-project:is(:hover, :focus-within) h2 {
-  color: var(--color-accent-gold);
+.work-project[data-project='voteease'] {
+  --folder-color: #cbc1eb;
 }
 
-.work-project__status,
-.work-project__technologies {
+.work-project[data-project='the-koon-house'] {
+  --folder-color: #b9d5ad;
+}
+
+.work-project[data-project='neurosleep'] {
+  --folder-color: #e5b8cb;
+}
+
+.work-project[data-project='weather-aware-aqi-forecasting'] {
+  --folder-color: #a9d6d5;
+}
+
+.work-folder {
+  display: grid;
+  grid-template-rows: auto auto 1fr;
+  inline-size: 100%;
+  block-size: 100%;
+  padding: 0;
+  border: 0;
+  border-radius: var(--folder-radius);
+  background: transparent;
+  color: var(--folder-ink);
+  text-align: start;
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.work-folder__tab {
+  justify-self: start;
+  max-inline-size: 100%;
+  padding: 0.45rem 1.75rem 0.4rem 1rem;
+  border-radius: var(--folder-radius) 1.35rem 0 0;
+  background: var(--folder-back);
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: var(--weight-semibold);
+  line-height: 1.3;
+}
+
+.work-folder__inside {
+  position: relative;
+  display: block;
+  block-size: clamp(5.75rem, 12vw, 7.25rem);
+  overflow: clip;
+  border-start-end-radius: var(--folder-radius);
+  background:
+    repeating-linear-gradient(0deg, transparent 0 0.65rem, rgb(23 33 50 / 8%) 0.65rem calc(0.65rem + 1px)),
+    var(--folder-back);
+}
+
+.work-folder__inside::before,
+.work-folder__paper {
+  position: absolute;
+  inset-block-start: 0.9rem;
+  inset-inline-end: 9%;
+  inline-size: 76%;
+  min-block-size: 100%;
+  border: 1px solid rgb(23 33 50 / 22%);
+  border-radius: 0.5rem;
+  transform: rotate(-4deg);
+}
+
+.work-folder__inside::before {
+  inset-inline-end: 13%;
+  background: color-mix(in srgb, var(--folder-color) 40%, white);
+  content: '';
+}
+
+.work-folder__paper {
+  display: block;
+  inset-inline-end: 6%;
+  object-fit: cover;
+  object-position: top;
+  background: #f6f4ef;
+  box-shadow: 0 0.35rem 1rem rgb(23 33 50 / 24%);
+  transform: rotate(3deg);
+  transition: transform var(--duration-normal) var(--ease-out);
+}
+
+.work-folder__ballot {
+  display: grid;
+  align-content: start;
+  gap: 0.45rem;
+  padding: 0.9rem 12%;
+}
+
+.work-folder__ballot span {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+
+.work-folder__ballot span::before {
+  inline-size: 0.9rem;
+  block-size: 0.9rem;
+  border: 1px solid #716489;
+  border-radius: 0.2rem;
+  font-size: 0.7rem;
+  line-height: 0.8rem;
+  text-align: center;
+  content: '';
+}
+
+.work-folder__ballot span:first-child::before {
+  background: var(--folder-color);
+  content: '✓';
+}
+
+.work-folder__ballot span::after {
+  inline-size: 65%;
+  block-size: 0.32rem;
+  border-radius: var(--radius-pill);
+  background: #dad4e3;
+  content: '';
+}
+
+.work-project[data-project='neurosleep'] .work-folder__paper {
+  background:
+    radial-gradient(circle at 26% 32%, #efdcef 0.08rem, transparent 0.13rem),
+    radial-gradient(circle at 63% 24%, #efdcef 0.11rem, transparent 0.16rem),
+    radial-gradient(circle at 73% 51%, #efdcef 0.08rem, transparent 0.13rem),
+    radial-gradient(ellipse at 44% 68%, #76517b, #292840 74%);
+}
+
+.work-project[data-project='neurosleep'] .work-folder__paper::before {
+  position: absolute;
+  inset-block-start: 26%;
+  inset-inline-start: 41%;
+  inline-size: 2.5rem;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  box-shadow: -0.55rem 0.4rem 0 0 #f5dce9;
+  content: '';
+}
+
+.work-project[data-project='weather-aware-aqi-forecasting'] .work-folder__paper {
+  background:
+    linear-gradient(90deg, transparent calc(100% - 1px), #bedbd9 0) 0 0 / 1.25rem 100%,
+    linear-gradient(transparent calc(100% - 1px), #bedbd9 0) 0 0 / 100% 1.25rem,
+    #eff8f5;
+}
+
+.work-project[data-project='weather-aware-aqi-forecasting'] .work-folder__paper::before {
+  position: absolute;
+  inset: 18% 12% 23%;
+  background: #367b77;
+  clip-path: polygon(0 74%, 18% 65%, 36% 76%, 59% 29%, 76% 46%, 100% 0, 100% 7%, 76% 53%, 59% 36%, 36% 83%, 18% 72%, 0 81%);
+  content: '';
+}
+
+.work-folder__cover {
+  position: relative;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  min-block-size: 5.25rem;
+  margin-block-start: -0.65rem;
+  padding: 0.9rem clamp(0.9rem, 2.75vw, 1.5rem);
+  border-radius: 0.65rem 0.65rem var(--folder-radius) var(--folder-radius);
+  background: linear-gradient(155deg, rgb(255 255 255 / 26%), transparent 65%), var(--folder-color);
+  box-shadow: inset 0 1px 0 rgb(255 255 255 / 52%), 0 -0.25rem 0.8rem rgb(23 33 50 / 18%), var(--shadow-surface);
+}
+
+.work-folder__copy {
+  display: grid;
+  gap: var(--space-1);
+  min-inline-size: 0;
+}
+
+.work-folder__name {
+  font-size: clamp(1.3rem, 2.75vw, 1.85rem);
+  font-weight: var(--weight-bold);
+  letter-spacing: var(--tracking-heading);
+  line-height: var(--leading-heading);
+  overflow-wrap: anywhere;
+}
+
+.work-folder__summary {
+  color: color-mix(in srgb, var(--folder-ink) 86%, var(--folder-color));
+  font-size: var(--text-sm);
+  line-height: 1.35;
+}
+
+.work-folder__arrow,
+.work-dialog__close {
+  display: grid;
+  flex: none;
+  place-items: center;
+  inline-size: 2.5rem;
+  block-size: 2.5rem;
+  border: 1px solid currentColor;
+  border-radius: 50%;
+  font-size: 1.25rem;
+  line-height: 1;
+}
+
+.work-folder:is(:hover, :focus-visible) .work-folder__arrow {
+  border-color: var(--folder-ink);
+  background: var(--folder-ink);
+  color: var(--folder-color);
+}
+
+.work-dialog {
+  inline-size: min(calc(100% - 2rem), 42rem);
+  max-block-size: calc(100dvh - 2rem);
+  padding: clamp(var(--space-4), 4vw, var(--space-6));
+  border: var(--border-subtle);
+  border-block-start: 0.25rem solid var(--folder-color);
+  border-radius: var(--radius-lg);
+  background: var(--color-background-secondary);
+  color: var(--color-text);
+  box-shadow: var(--shadow-surface);
+  overscroll-behavior: contain;
+}
+
+.work-dialog[open] {
+  display: grid;
+  gap: var(--space-4);
+}
+
+.work-dialog::backdrop {
+  background: rgb(5 11 22 / 80%);
+}
+
+.work-dialog__header {
+  display: flex;
+  align-items: start;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.work-dialog__category,
+.work-dialog__status {
+  color: var(--folder-color);
   font-size: var(--text-sm);
 }
 
-.work-project__status {
-  margin-block-start: var(--space-2);
+.work-dialog__category {
+  margin-block-end: var(--space-2);
 }
 
-.work-project__description,
-.work-project__contribution {
-  max-inline-size: 49ch;
-  margin-block-start: var(--space-3);
-}
-
-.work-project__technologies,
-.work-project__links {
-  display: flex;
-  flex-wrap: wrap;
-  gap: var(--space-2) var(--space-4);
-  margin-block-start: var(--space-4);
-}
-
-.work-project__technologies {
+.work-dialog__close {
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
   padding: 0;
-  list-style: none;
+  border-color: var(--color-control-border);
+  background: transparent;
+  font-size: 1.5rem;
 }
 
-.work-project__preview {
-  overflow: clip;
-  aspect-ratio: 16 / 10;
-  border-radius: var(--radius-sm);
-  background: var(--color-background-secondary);
-}
-
-.work-project__preview img {
+.work-dialog__preview {
   display: block;
   inline-size: 100%;
-  block-size: 100%;
-  object-fit: cover;
-  object-position: top;
+  max-block-size: 20rem;
+  border-radius: var(--radius-sm);
+  background: var(--color-background);
+  object-fit: contain;
 }
 
-.work-project__preview--title {
-  display: grid;
-  align-items: end;
-  padding: clamp(var(--space-5), 5vw, var(--space-7));
-  color: var(--color-accent-gold);
-  font-family: var(--font-mono);
-  font-size: var(--text-3xl);
-  letter-spacing: var(--tracking-heading);
-  border-inline-start: 2px solid var(--color-accent-gold);
+.work-dialog__technologies,
+.work-dialog__links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-2);
 }
 
-.work__link {
-  font-weight: var(--weight-semibold);
-  transition: color var(--duration-fast) var(--ease-out);
+.work-dialog__technologies {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  font-size: 0.75rem;
 }
 
-.work__link:is(:hover, :focus-visible) {
-  color: var(--color-text);
+.work-dialog__technologies li {
+  padding: var(--space-1) var(--space-2);
+  border: var(--border-subtle);
+  border-radius: var(--radius-sm);
 }
 
-.work__footer {
-  border-block-start: var(--border-subtle);
-  padding-block-start: var(--space-5);
+.work-dialog__links a {
+  color: var(--folder-color);
 }
 
-.work-word {
-  display: inline-block;
+.work-dialog__close:hover,
+.work-dialog__links a:hover {
+  border-color: var(--folder-color);
 }
 
-@media (min-width: 48rem) {
-  .work__header {
-    grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
-  }
-
-  .work-project {
-    grid-template-columns: minmax(0, 1.12fr) minmax(0, 1fr);
-  }
-
-  .work-project__preview {
-    grid-column: 1;
-    grid-row: 1;
-  }
-
-  .work-project__copy {
-    grid-column: 2;
-    grid-row: 1;
+@media (min-width: 58rem) {
+  .work__projects {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
-  .work__header,
-  .work-project[data-revealed] > * {
-    animation: work-enter 420ms var(--ease-out) both;
+  .work-folder:is(:hover, :focus-visible) {
+    transform: translateY(-0.2rem);
   }
 
-  .work-project[data-revealed] .work-project__copy {
-    animation-delay: 75ms;
-  }
-
-  .work__header .work-word,
-  .work-project[data-revealed] .work-word {
-    animation: work-text-wave 520ms ease-in-out calc(225ms + var(--word-index) * 65ms) both;
-  }
-
-  .work-project__preview img {
-    transition: transform var(--duration-normal) var(--ease-out);
-  }
-
-  .work-project:is(:hover, :focus-within) .work-project__preview img {
-    transform: scale(1.025);
-  }
-}
-
-@keyframes work-enter {
-  from {
-    opacity: 0.55;
-    transform: translateY(0.55rem);
-  }
-}
-
-@keyframes work-text-wave {
-  50% {
-    transform: translateY(-0.055em);
+  .work-folder:is(:hover, :focus-visible) .work-folder__paper {
+    transform: translateY(-0.3rem) rotate(1deg);
   }
 }

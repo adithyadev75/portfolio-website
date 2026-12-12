@@ -1,11 +1,8 @@
-import { useEffect, useRef } from 'react'
+import { useEffect } from 'react'
 import './CustomCursor.css'
 
 export default function CustomCursor() {
-  const cursorRef = useRef(null)
-
   useEffect(() => {
-    const cursor = cursorRef.current
     const root = document.documentElement
     const mouseInput = window.matchMedia('(hover: hover) and (pointer: fine)')
     let frameId = null
@@ -22,7 +19,7 @@ export default function CustomCursor() {
 
     function renderCursor() {
       frameId = null
-      cursor.style.transform = `translate3d(${x}px, ${y}px, 0)`
+      root.style.setProperty('--custom-cursor-position', `translate3d(${x}px, ${y}px, 0)`)
       root.classList.add('custom-cursor-active')
     }
 
@@ -51,6 +48,7 @@ export default function CustomCursor() {
 
     return () => {
       hideCursor()
+      root.style.removeProperty('--custom-cursor-position')
       window.removeEventListener('pointermove', handlePointerMove)
       window.removeEventListener('pointerdown', handlePointerDown)
       root.removeEventListener('pointerleave', hideCursor)
@@ -59,5 +57,5 @@ export default function CustomCursor() {
     }
   }, [])
 
-  return <div ref={cursorRef} className="custom-cursor" aria-hidden="true" />
+  return <div className="custom-cursor" aria-hidden="true" />
 }

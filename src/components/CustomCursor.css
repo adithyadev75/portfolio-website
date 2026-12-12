@@ -1,4 +1,5 @@
-.custom-cursor {
+.custom-cursor,
+.custom-cursor-active dialog:modal::after {
   position: fixed;
   top: 0;
   left: 0;
@@ -9,15 +10,23 @@
   border-left: 3px solid var(--color-accent-gold);
   visibility: hidden;
   pointer-events: none;
+  transform: var(--custom-cursor-position);
 }
 
 .custom-cursor-active,
 .custom-cursor-active *,
 .custom-cursor-active *::before,
-.custom-cursor-active *::after {
+.custom-cursor-active *::after,
+.custom-cursor-active dialog:modal::backdrop {
   cursor: none;
 }
 
-.custom-cursor-active .custom-cursor {
+.custom-cursor-active:not(:has(dialog:modal)) .custom-cursor {
   visibility: visible;
+}
+
+/* Draw the cursor in the browser's top layer while a modal is open. */
+.custom-cursor-active dialog:modal::after {
+  visibility: visible;
+  content: '';
 }

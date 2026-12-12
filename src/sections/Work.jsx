@@ -1,105 +1,107 @@
-import { Fragment, useEffect, useRef } from 'react'
-import { workProjects } from '../data/workProjects.js'
+import { useRef } from 'react'
+import { completedProjects, ongoingProjects } from '../data/workProjects.js'
 import './Work.css'
 
-function WaveText({ children }) {
-  return children.split(' ').map((word, index) => (
-    <Fragment key={index}>
-      {index > 0 && ' '}
-      <span className="work-word" style={{ '--word-index': index }}>{word}</span>
-    </Fragment>
-  ))
-}
-
-function ProjectShowcase({ project, index }) {
+function ProjectFolder({ project }) {
+  const dialogRef = useRef(null)
   const titleId = `work-${project.id}`
+  const summaryId = `${titleId}-summary`
 
   return (
-    <article className="work-project" aria-labelledby={titleId}>
-      <div className="work-project__copy">
-        <p className="work-project__category text-mono text-highlight">
-          <span aria-hidden="true">{String(index + 1).padStart(2, '0')} / </span>{project.category}
-        </p>
-        <h2 id={titleId}><WaveText>{project.name}</WaveText></h2>
-        {project.status && <p className="work-project__status text-mono text-muted">{project.status}</p>}
-        <p className="work-project__description text-muted">{project.description}</p>
-        {project.contribution && <p className="work-project__contribution">{project.contribution}</p>}
-        <ul className="work-project__technologies text-mono text-muted" aria-label="Technologies" role="list">
-          {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
-        </ul>
-        <div className="work-project__links">
-          <a
-            className="work__link text-highlight"
-            href={project.repository}
-            target="_blank"
-            rel="noopener noreferrer"
-            aria-label={`View ${project.name} on GitHub (opens in a new tab)`}
-          >
-            View on GitHub <span aria-hidden="true">↗</span>
-          </a>
-          {project.demo && (
-            <a className="work__link" href={project.demo} target="_blank" rel="noopener noreferrer">
-              Live Demo <span aria-hidden="true">↗</span>
-            </a>
+    <li className="work-project" data-project={project.id}>
+      <button
+        className="work-folder"
+        type="button"
+        aria-haspopup="dialog"
+        aria-label={`Open ${project.name}, ${project.category}`}
+        aria-describedby={summaryId}
+        onClick={() => dialogRef.current.showModal()}
+      >
+        <span className="work-folder__tab">{project.category}</span>
+        <span className="work-folder__inside" aria-hidden="true">
+          {project.preview ? (
+            <img className="work-folder__paper" src={project.preview.src} alt="" />
+          ) : (
+            <span className="work-folder__paper">
+              {project.id === 'voteease' && (
+                <span className="work-folder__ballot"><span /><span /><span /></span>
+              )}
+            </span>
           )}
-        </div>
-      </div>
+        </span>
+        <span className="work-folder__cover">
+          <span className="work-folder__copy">
+            <span className="work-folder__name">{project.name}</span>
+            <span id={summaryId} className="work-folder__summary">{project.summary}</span>
+          </span>
+          <span className="work-folder__arrow" aria-hidden="true">↗</span>
+        </span>
+      </button>
 
-      {project.preview ? (
-        <div className="work-project__preview">
-          <img src={project.preview.src} alt={project.preview.alt} loading={index === 0 ? 'eager' : 'lazy'} decoding="async" />
-        </div>
-      ) : (
-        <div className="work-project__preview work-project__preview--title" aria-hidden="true">
-          <span>{project.name}</span>
-        </div>
-      )}
-    </article>
+      <dialog className="work-dialog" ref={dialogRef} aria-labelledby={titleId}>
+        <header className="work-dialog__header">
+          <div>
+            <p className="work-dialog__category text-mono">{project.category}</p>
+            <h2 id={titleId}>{project.name}</h2>
+          </div>
+          <form method="dialog">
+            <button className="work-dialog__close" type="submit" aria-label="Close project">
+              <span aria-hidden="true">×</span>
+            </button>
+          </form>
+        </header>
+
+        {project.preview && (
+          <img className="work-dialog__preview" src={project.preview.src} alt={project.preview.alt} />
+        )}
+        {project.status && <p className="work-dialog__status text-mono">{project.status}</p>}
+        <p>{project.description ?? project.summary}</p>
+        {project.contribution && <p>{project.contribution}</p>}
+
+        {project.technologies?.length > 0 && (
+          <ul className="work-dialog__technologies text-mono" aria-label="Technologies" role="list">
+            {project.technologies.map((technology) => <li key={technology}>{technology}</li>)}
+          </ul>
+        )}
+
+        {(project.repository || project.demo) && (
+          <div className="work-dialog__links">
+            {project.repository && (
+              <a className="button" href={project.repository} target="_blank" rel="noopener noreferrer">
+                GitHub <span aria-hidden="true">↗</span>
+              </a>
+            )}
+            {project.demo && (
+              <a className="button" href={project.demo} target="_blank" rel="noopener noreferrer">
+                Live demo <span aria-hidden="true">↗</span>
+              </a>
+            )}
+          </div>
+        )}
+      </dialog>
+    </li>
+  )
+}
+
+function ProjectSection({ id, title, projects }) {
+  return (
+    <section className="work__section" aria-labelledby={id}>
+      <h2 id={id} className="work__section-heading">{title}</h2>
+      <ul className="work__projects" role="list">
+        {projects.map((project) => <ProjectFolder key={project.id} project={project} />)}
+      </ul>
+    </section>
   )
 }
 
 export default function Work() {
-  const listRef = useRef(null)
-
-  useEffect(() => {
-    if (!window.IntersectionObserver) return
-
-    const observer = new IntersectionObserver((entries) => {
-      for (const entry of entries) {
-        if (!entry.isIntersecting) continue
-
-        entry.target.dataset.revealed = 'true'
-        observer.unobserve(entry.target)
-      }
-    }, { threshold: 0.12 })
-
-    listRef.current.querySelectorAll('.work-project').forEach((project) => observer.observe(project))
-    return () => observer.disconnect()
-  }, [])
-
   return (
     <section className="work section-container" aria-labelledby="work-heading">
-      <header className="work__header">
-        <div>
-          <p className="work__label text-mono text-highlight">Selected Work</p>
-          <h1 id="work-heading"><WaveText>Things I’ve Built</WaveText></h1>
-        </div>
-        <p className="work__intro text-muted">
-          A collection of projects exploring software development, artificial intelligence, machine learning, and real-world problem-solving.
-        </p>
-      </header>
-
-      <ol className="work__projects" ref={listRef} role="list">
-        {workProjects.map((project, index) => (
-          <li key={project.id}><ProjectShowcase project={project} index={index} /></li>
-        ))}
-      </ol>
-
-      <footer className="work__footer">
-        <a className="work__link text-highlight" href="https://github.com/adithyadev75?tab=repositories" target="_blank" rel="noopener noreferrer">
-          Explore more on GitHub <span aria-hidden="true">↗</span>
-        </a>
-      </footer>
+      <h1 id="work-heading" className="work__heading">
+        What I’ve been <span className="text-highlight">building</span>
+      </h1>
+      <ProjectSection id="completed-projects" title="Completed projects" projects={completedProjects} />
+      <ProjectSection id="ongoing-projects" title="Ongoing projects" projects={ongoingProjects} />
     </section>
   )
 }
