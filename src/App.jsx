@@ -3,6 +3,7 @@ import DotWave from './components/DotWave.jsx'
 import LandingDotWave from './components/LandingDotWave.jsx'
 import Navbar from './components/Navbar.jsx'
 import ParticleWaves from './components/ParticleWaves.jsx'
+import SocialLinks from './components/SocialLinks.jsx'
 import About from './sections/About.jsx'
 import Contact from './sections/Contact.jsx'
 import Hero from './sections/Hero.jsx'
@@ -25,6 +26,10 @@ export default function App({ page = 'home' }) {
           <Page />
           <PageDotWave />
           <ParticleWaves />
+          <footer className="portfolio-footer section-container">
+            <SocialLinks iconOnly />
+            <p className="portfolio-credit text-mono text-muted">© 2026 Adithya Dev</p>
+          </footer>
         </div>
       </main>
     </div>

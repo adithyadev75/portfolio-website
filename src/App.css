@@ -18,12 +18,25 @@
   position: relative;
   isolation: isolate;
   display: grid;
-  grid-template-rows: minmax(0, 1fr);
+  grid-template-rows: minmax(0, 1fr) auto;
 }
 
 .portfolio-page {
   min-block-size: min-content;
-  grid-template-rows: minmax(min-content, 1fr);
+  grid-template-rows: minmax(min-content, 1fr) auto;
+}
+
+.portfolio-footer {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+  padding-block-end: var(--space-2);
+}
+
+.portfolio-credit {
+  font-size: 0.75rem;
+  text-align: end;
 }
 
 @media (prefers-reduced-motion: no-preference) {
