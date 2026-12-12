@@ -1,6 +1,6 @@
 import './Contact.css'
 
-const email = 'hello@example.com'
+const email = 'adithyadev75@gmail.com'
 
 export default function Contact() {
   return (
@@ -23,7 +23,7 @@ export default function Contact() {
         <ul className="contact__socials" aria-label="Social links">
           <li><a className="contact__link" href="https://github.com/adithyadev75">GitHub</a></li>
           <li>
-            <a className="contact__link" href="https://www.linkedin.com/" aria-describedby="contact-linkedin-placeholder">LinkedIn</a>
+            <a className="contact__link" href="https://www.linkedin.com/in/adithyadev75/" aria-describedby="contact-linkedin-placeholder">LinkedIn</a>
             <span id="contact-linkedin-placeholder" className="contact__placeholder text-muted"> (profile placeholder)</span>
           </li>
         </ul>
