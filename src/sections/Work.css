@@ -248,6 +248,7 @@
 }
 
 .work-dialog {
+  --folder-ui-accent: var(--folder-color);
   inline-size: min(calc(100% - 2rem), 42rem);
   max-block-size: calc(100dvh - 2rem);
   padding: clamp(var(--space-4), 4vw, var(--space-6));
@@ -258,6 +259,10 @@
   color: var(--color-text);
   box-shadow: var(--shadow-surface);
   overscroll-behavior: contain;
+}
+
+:root[data-theme='light'] .work-dialog {
+  --folder-ui-accent: color-mix(in srgb, var(--folder-ink) 78%, var(--folder-color));
 }
 
 .work-dialog[open] {
@@ -278,7 +283,7 @@
 
 .work-dialog__category,
 .work-dialog__status {
-  color: var(--folder-color);
+  color: var(--folder-ui-accent);
   font-size: var(--text-sm);
 }
 
@@ -325,12 +330,12 @@
 }
 
 .work-dialog__links a {
-  color: var(--folder-color);
+  color: var(--folder-ui-accent);
 }
 
 .work-dialog__close:hover,
 .work-dialog__links a:hover {
-  border-color: var(--folder-color);
+  border-color: var(--folder-ui-accent);
 }
 
 @media (min-width: 58rem) {

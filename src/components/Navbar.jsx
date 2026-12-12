@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { preventMissingFragment } from '../utils/preventMissingFragment.js'
+import ThemeToggle from './ThemeToggle.jsx'
 import './Navbar.css'
 
 const desktopMedia = '(min-width: 48rem)'
@@ -87,6 +88,7 @@ export default function Navbar({ page }) {
             </a>
           </li>
         </ul>
+        <ThemeToggle />
       </nav>
     </header>
   )

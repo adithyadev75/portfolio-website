@@ -35,10 +35,29 @@
   place-items: center;
   inline-size: 2.75rem;
   block-size: 2.75rem;
+  margin-inline-start: auto;
   padding: 0;
   border: 0;
   border-radius: var(--radius-sm);
   background: transparent;
+}
+
+.navbar__theme {
+  display: grid;
+  place-items: center;
+  inline-size: 2.75rem;
+  block-size: 2.75rem;
+  flex: none;
+  margin-inline-start: var(--space-2);
+  padding: 0;
+  border: 0;
+  border-radius: var(--radius-pill);
+  background: transparent;
+  transition: color var(--duration-fast) var(--ease-out);
+}
+
+.navbar__theme:is(:hover, :focus-visible) {
+  color: var(--color-accent-gold);
 }
 
 .navbar__links {
@@ -132,6 +151,7 @@
     overflow: visible;
     align-items: center;
     gap: var(--space-4);
+    margin-inline-start: auto;
     padding: 0;
     border: 0;
     background: transparent;

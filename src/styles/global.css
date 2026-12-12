@@ -9,7 +9,8 @@
   --color-background-secondary: #14233c;
   --color-terminal: #1a2a43;
   --color-accent-blue: #00529f;
-  --color-accent-gold: #febe10;
+  --color-brand-gold: #febe10;
+  --color-accent-gold: var(--color-brand-gold);
   --color-text: #ffffff;
   --color-text-muted: #94a3b8;
   --color-border: #334155;
@@ -55,6 +56,19 @@
   --duration-fast: 150ms;
   --duration-normal: 240ms;
   --ease-out: cubic-bezier(0.2, 0.7, 0.3, 1);
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+  --color-page-background: #e4ece3;
+  --color-page-background-glow: #f4f6ed;
+  --color-background: #e9efe5;
+  --color-background-secondary: #f4f7f0;
+  --color-terminal: #f9faf5;
+  --color-accent-gold: #795400;
+  --color-text: #24362e;
+  --color-text-muted: #4f6258;
+  --color-border: #a2b4a7;
 }
 
 @layer reset {
@@ -143,7 +157,7 @@
 
   ::selection {
     background-color: var(--color-accent-blue);
-    color: var(--color-text);
+    color: #fff;
   }
 
   @media (prefers-reduced-motion: no-preference) {
