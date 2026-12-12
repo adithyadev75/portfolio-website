@@ -23,7 +23,7 @@
   display: grid;
   justify-items: start;
   margin-block-start: clamp(var(--space-5), 5svh, var(--space-7));
-  font-size: var(--text-2xl);
+  font-size: var(--text-xl);
   font-weight: var(--weight-semibold);
   line-height: var(--leading-control);
   overflow-wrap: anywhere;
@@ -66,6 +66,20 @@
   margin: 0;
   padding: 0;
   list-style: none;
+}
+
+.contact__socials .contact__link {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-2);
+  min-block-size: 1.75rem;
+  text-decoration: none;
+}
+
+.contact__socials svg {
+  flex: none;
+  inline-size: 1.25rem;
+  block-size: 1.25rem;
 }
 
 @media (max-height: 36rem) {
