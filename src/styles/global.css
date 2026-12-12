@@ -3,6 +3,8 @@
 :root {
   color-scheme: dark;
 
+  --color-page-background: #140f20;
+  --color-page-background-glow: #2b2039;
   --color-background: #0b1426;
   --color-background-secondary: #14233c;
   --color-terminal: #1a2a43;
@@ -76,14 +78,14 @@
 
 @layer base {
   html {
-    background-color: var(--color-background);
+    background-color: var(--color-page-background);
   }
 
   body {
     background: radial-gradient(
       ellipse at top,
-      color-mix(in srgb, var(--color-background-secondary) 55%, var(--color-background)),
-      var(--color-background) 72%
+      var(--color-page-background-glow),
+      var(--color-page-background) 72%
     );
     color: var(--color-text);
     font-family: var(--font-sans);
