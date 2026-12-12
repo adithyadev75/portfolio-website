@@ -7,12 +7,7 @@
 }
 
 .hero__intro {
-  --project-link-space: calc(2.75rem + var(--space-2));
   align-self: end;
-}
-
-.hero__projects-link {
-  margin-block-start: var(--space-2);
 }
 
 .hero__portrait {
@@ -42,10 +37,6 @@
 
   .hero__intro {
     align-self: center;
-    padding-block-end: max(
-      0rem,
-      clamp(0rem, (100svh - 36rem) / 2, calc(var(--space-5) + 2.75rem)) - var(--project-link-space)
-    );
   }
 
   .hero__portrait {

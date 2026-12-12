@@ -10,7 +10,6 @@ export default function Hero() {
     <section className="hero section-container" aria-labelledby="hero-heading">
       <div className="hero__intro">
         <Terminal title={terminalIntro.title} lines={terminalIntro.lines} headingId="hero-heading" />
-        <a className="button button--primary hero__projects-link" href="/work/">View Projects</a>
       </div>
 
       <div className="hero__portrait">
