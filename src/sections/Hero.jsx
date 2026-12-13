@@ -1,6 +1,4 @@
-import portrait from '../assets/images/portrait-particles.webp'
-import portraitFallback from '../assets/images/portrait-fallback.png'
-import ParticlePortrait from '../components/ParticlePortrait.jsx'
+import PortfolioPortrait from '../components/PortfolioPortrait.jsx'
 import Terminal from '../components/Terminal.jsx'
 import { terminalIntro } from '../data/terminalIntro.js'
 import './Hero.css'
@@ -13,13 +11,9 @@ export default function Hero({ theme }) {
       </div>
 
       <div className="hero__portrait">
-        <ParticlePortrait
-          src={portrait}
-          fallbackSrc={portraitFallback}
+        <PortfolioPortrait
+          theme={theme}
           description="Dotted portrait of Adithya Dev smiling"
-          useDarkInk={theme === 'light'}
-          width={800}
-          height={1000}
         />
       </div>
     </section>

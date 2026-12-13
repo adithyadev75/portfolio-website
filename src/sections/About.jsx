@@ -1,9 +1,7 @@
-import portrait from '../assets/images/portrait-particles.webp'
-import portraitFallback from '../assets/images/portrait-fallback.png'
-import ParticlePortrait from '../components/ParticlePortrait.jsx'
+import PortfolioPortrait from '../components/PortfolioPortrait.jsx'
 import './About.css'
 
-export default function About() {
+export default function About({ theme }) {
   return (
     <div className="about section-container">
       <section className="about__intro" aria-labelledby="about-heading">
@@ -15,13 +13,10 @@ export default function About() {
           </p>
           <a className="about__link text-highlight" href="/contact/">Get in touch</a>
         </div>
-        <ParticlePortrait
+        <PortfolioPortrait
+          theme={theme}
           className="about__portrait"
-          src={portrait}
-          fallbackSrc={portraitFallback}
           description="Dotted portrait of Adithya Dev"
-          width={800}
-          height={1000}
         />
       </section>
 

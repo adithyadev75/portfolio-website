@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { animateParticlePortrait } from '../utils/animateParticlePortrait.js'
-import { renderPortraitInk } from '../utils/renderPortraitInk.js'
+import { removePortraitPaper } from '../utils/removePortraitPaper.js'
 import './ParticlePortrait.css'
 
 const defaultOptions = {
@@ -11,49 +11,50 @@ const defaultOptions = {
   interactionStrength: 12,
 }
 
-export default function ParticlePortrait({ className, src, fallbackSrc, description, width, height, options, useDarkInk = false }) {
+export default function ParticlePortrait({ className, src, fallbackSrc, description, width, height, options, removePaper = false }) {
   const figureRef = useRef(null)
   const imageRef = useRef(null)
   const canvasRef = useRef(null)
   const [failedSources, setFailedSources] = useState([])
-  const [inkPortrait, setInkPortrait] = useState(null)
+  const [transparentPortrait, setTransparentPortrait] = useState(null)
   const baseSrc = failedSources.includes(src)
     ? (failedSources.includes(fallbackSrc) ? undefined : fallbackSrc)
     : src
-  const inkReady = inkPortrait?.source === baseSrc
-  const inkSrc = useDarkInk && inkReady ? inkPortrait?.url : null
-  const imageSrc = inkSrc && !failedSources.includes(inkSrc) ? inkSrc : baseSrc
-  const waitForInk = useDarkInk && !inkReady
+  const needsTransparency = removePaper && baseSrc === src
+  const transparencyReady = transparentPortrait?.source === baseSrc
+  const transparentSrc = needsTransparency && transparencyReady ? transparentPortrait.url : null
+  const imageSrc = transparentSrc && !failedSources.includes(transparentSrc) ? transparentSrc : baseSrc
+  const waitForTransparency = needsTransparency && !transparencyReady
 
   useEffect(() => {
-    if (!baseSrc || !waitForInk) return undefined
+    if (!baseSrc || !waitForTransparency) return undefined
     const image = imageRef.current
     let cancelled = false
 
-    async function prepareInk() {
+    async function prepareTransparency() {
       let url = null
       try {
         await image.decode()
         if (cancelled) return
-        url = renderPortraitInk(image, width, height)
+        url = removePortraitPaper(image, width, height)
       } catch {
         // Use the original portrait if decoding or canvas rendering is unavailable.
       }
-      if (!cancelled) setInkPortrait({ source: baseSrc, url })
+      if (!cancelled) setTransparentPortrait({ source: baseSrc, url })
     }
 
-    void prepareInk()
+    void prepareTransparency()
     return () => { cancelled = true }
-  }, [baseSrc, waitForInk, width, height])
+  }, [baseSrc, waitForTransparency, width, height])
 
   useEffect(() => {
-    if (!imageSrc || baseSrc !== src || waitForInk) return undefined
+    if (!imageSrc || baseSrc !== src || waitForTransparency) return undefined
 
     return animateParticlePortrait(figureRef.current, imageRef.current, canvasRef.current, {
       ...defaultOptions,
       ...options,
     })
-  }, [baseSrc, imageSrc, src, options, waitForInk])
+  }, [baseSrc, imageSrc, src, options, waitForTransparency])
 
   return (
     <figure
@@ -72,6 +73,7 @@ export default function ParticlePortrait({ className, src, fallbackSrc, descript
           height={height}
           alt=""
           decoding="async"
+          style={waitForTransparency ? { visibility: 'hidden' } : undefined}
           onError={() => setFailedSources((previous) => [...previous, imageSrc])}
         />
       )}

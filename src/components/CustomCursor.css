@@ -6,8 +6,8 @@
   z-index: 10;
   width: 9px;
   height: 9px;
-  border-top: 3px solid var(--color-accent-gold);
-  border-left: 3px solid var(--color-accent-gold);
+  border-top: 3px solid var(--color-brand-gold);
+  border-left: 3px solid var(--color-brand-gold);
   visibility: hidden;
   pointer-events: none;
   transform: var(--custom-cursor-position);
