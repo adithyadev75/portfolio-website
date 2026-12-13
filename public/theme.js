@@ -1,5 +1,5 @@
 try {
-  document.documentElement.dataset.theme = localStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
+  document.documentElement.dataset.theme = sessionStorage.getItem('portfolio-theme') === 'light' ? 'light' : 'dark'
 } catch {
-  document.documentElement.dataset.theme = 'dark'
+  // The default theme is already set in the HTML.
 }
