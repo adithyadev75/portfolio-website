@@ -1,53 +1,9 @@
-import { useEffect, useState } from 'react'
-
-const themeKey = 'portfolio-theme'
-
-export default function ThemeToggle() {
-  const root = document.documentElement
-  const [theme, setTheme] = useState(() => root.dataset.theme === 'light' ? 'light' : 'dark')
+export default function ThemeToggle({ theme, onToggle }) {
   const isLight = theme === 'light'
   const label = isLight ? 'Switch to dark mode' : 'Switch to light mode'
 
-  useEffect(() => {
-    function syncTheme() {
-      try {
-        const savedTheme = localStorage.getItem(themeKey) === 'light' ? 'light' : 'dark'
-        root.dataset.theme = savedTheme
-        setTheme(savedTheme)
-      } catch {
-        // Keep the current theme when browser storage is unavailable.
-      }
-    }
-
-    function handleStorage(event) {
-      if (event.key === themeKey || event.key === null) syncTheme()
-    }
-
-    function handlePageShow(event) {
-      if (event.persisted) syncTheme()
-    }
-
-    window.addEventListener('storage', handleStorage)
-    window.addEventListener('pageshow', handlePageShow)
-    return () => {
-      window.removeEventListener('storage', handleStorage)
-      window.removeEventListener('pageshow', handlePageShow)
-    }
-  }, [root])
-
-  function toggleTheme() {
-    const nextTheme = isLight ? 'dark' : 'light'
-    root.dataset.theme = nextTheme
-    setTheme(nextTheme)
-    try {
-      localStorage.setItem(themeKey, nextTheme)
-    } catch {
-      // The toggle still works on this page without browser storage.
-    }
-  }
-
   return (
-    <button className="navbar__theme" type="button" aria-label={label} title={label} onClick={toggleTheme}>
+    <button className="navbar__theme" type="button" aria-label={label} title={label} onClick={onToggle}>
       <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
         {isLight ? (
           <path d="M20.5 15a8.8 8.8 0 0 1-11.6-11.5A8.8 8.8 0 1 0 20.5 15Z" />

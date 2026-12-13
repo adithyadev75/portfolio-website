@@ -10,7 +10,7 @@ const navigation = [
   { label: 'Work', href: '/work/', route: 'work' },
 ]
 
-export default function Navbar({ page }) {
+export default function Navbar({ page, theme, onThemeToggle }) {
   const [isMenuOpen, setIsMenuOpen] = useState(false)
   const menuButton = useRef(null)
 
@@ -88,7 +88,7 @@ export default function Navbar({ page }) {
             </a>
           </li>
         </ul>
-        <ThemeToggle />
+        <ThemeToggle theme={theme} onToggle={onThemeToggle} />
       </nav>
     </header>
   )

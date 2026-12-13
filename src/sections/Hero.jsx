@@ -5,7 +5,7 @@ import Terminal from '../components/Terminal.jsx'
 import { terminalIntro } from '../data/terminalIntro.js'
 import './Hero.css'
 
-export default function Hero() {
+export default function Hero({ theme }) {
   return (
     <section className="hero section-container" aria-labelledby="hero-heading">
       <div className="hero__intro">
@@ -16,7 +16,8 @@ export default function Hero() {
         <ParticlePortrait
           src={portrait}
           fallbackSrc={portraitFallback}
-          description="Dotted portrait of Adithya Dev smiling, with silver, royal blue, and gold highlights"
+          description="Dotted portrait of Adithya Dev smiling"
+          useDarkInk={theme === 'light'}
           width={800}
           height={1000}
         />

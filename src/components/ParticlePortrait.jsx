@@ -1,5 +1,6 @@
 import { useEffect, useRef, useState } from 'react'
 import { animateParticlePortrait } from '../utils/animateParticlePortrait.js'
+import { renderPortraitInk } from '../utils/renderPortraitInk.js'
 import './ParticlePortrait.css'
 
 const defaultOptions = {
@@ -10,23 +11,49 @@ const defaultOptions = {
   interactionStrength: 12,
 }
 
-export default function ParticlePortrait({ className, src, fallbackSrc, description, width, height, options }) {
+export default function ParticlePortrait({ className, src, fallbackSrc, description, width, height, options, useDarkInk = false }) {
   const figureRef = useRef(null)
   const imageRef = useRef(null)
   const canvasRef = useRef(null)
   const [failedSources, setFailedSources] = useState([])
-  const imageSrc = failedSources.includes(src)
+  const [inkPortrait, setInkPortrait] = useState(null)
+  const baseSrc = failedSources.includes(src)
     ? (failedSources.includes(fallbackSrc) ? undefined : fallbackSrc)
     : src
+  const inkReady = inkPortrait?.source === baseSrc
+  const inkSrc = useDarkInk && inkReady ? inkPortrait?.url : null
+  const imageSrc = inkSrc && !failedSources.includes(inkSrc) ? inkSrc : baseSrc
+  const waitForInk = useDarkInk && !inkReady
 
   useEffect(() => {
-    if (!imageSrc || imageSrc !== src) return undefined
+    if (!baseSrc || !waitForInk) return undefined
+    const image = imageRef.current
+    let cancelled = false
+
+    async function prepareInk() {
+      let url = null
+      try {
+        await image.decode()
+        if (cancelled) return
+        url = renderPortraitInk(image, width, height)
+      } catch {
+        // Use the original portrait if decoding or canvas rendering is unavailable.
+      }
+      if (!cancelled) setInkPortrait({ source: baseSrc, url })
+    }
+
+    void prepareInk()
+    return () => { cancelled = true }
+  }, [baseSrc, waitForInk, width, height])
+
+  useEffect(() => {
+    if (!imageSrc || baseSrc !== src || waitForInk) return undefined
 
     return animateParticlePortrait(figureRef.current, imageRef.current, canvasRef.current, {
       ...defaultOptions,
       ...options,
     })
-  }, [imageSrc, src, options])
+  }, [baseSrc, imageSrc, src, options, waitForInk])
 
   return (
     <figure

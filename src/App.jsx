@@ -4,6 +4,7 @@ import LandingDotWave from './components/LandingDotWave.jsx'
 import Navbar from './components/Navbar.jsx'
 import ParticleWaves from './components/ParticleWaves.jsx'
 import SocialLinks from './components/SocialLinks.jsx'
+import { useTheme } from './hooks/useTheme.js'
 import About from './sections/About.jsx'
 import Contact from './sections/Contact.jsx'
 import Hero from './sections/Hero.jsx'
@@ -13,6 +14,7 @@ import './App.css'
 const pages = { about: About, work: Work, contact: Contact }
 
 export default function App({ page = 'home' }) {
+  const [theme, toggleTheme] = useTheme()
   const Page = pages[page] ?? Hero
   const isLanding = Page === Hero
   const PageDotWave = isLanding ? LandingDotWave : DotWave
@@ -20,10 +22,10 @@ export default function App({ page = 'home' }) {
   return (
     <div className="portfolio-shell" id="top">
       <CustomCursor />
-      <Navbar page={page} />
+      <Navbar page={page} theme={theme} onThemeToggle={toggleTheme} />
       <main className="portfolio-main">
         <div className={isLanding ? 'portfolio-landing' : 'portfolio-page'}>
-          <Page />
+          <Page theme={theme} />
           <PageDotWave />
           <ParticleWaves />
           <footer className="portfolio-footer section-container">

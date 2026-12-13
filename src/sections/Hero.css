@@ -19,7 +19,11 @@
 
 .hero__portrait > .particle-portrait {
   /* The 4:5 portrait fits the available height at 80% of the row size. */
-  --portrait-size: min(var(--portrait-max-size), 80cqb);
+  --portrait-size: min(calc(var(--portrait-max-size) * var(--portrait-scale, 1)), 80cqb);
+}
+
+:root[data-theme='light'] .hero__portrait {
+  --portrait-scale: 1.08;
 }
 
 @media (min-width: 48rem) {
